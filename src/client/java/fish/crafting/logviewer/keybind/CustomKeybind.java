@@ -13,10 +13,14 @@ public abstract class CustomKeybind {
                          @NotNull InputUtil.Type type, int code,
                          @NotNull KeybindCategory category){
         this.keyBinding = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "keybind.slv." + keyID,
+                "key.slv." + keyID,
                 type,
                 code,
-                category.translation()
+                //#if MC>12110
+                category.category()
+                //#else
+                //$$ category.translation()
+                //#endif
         ));
     }
 
